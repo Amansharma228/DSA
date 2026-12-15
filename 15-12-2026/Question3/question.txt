@@ -1,0 +1,26 @@
+Find the Celebrity (LeetCode 277)
+
+Difficulty: Medium
+
+Target complexity: O(n) time and O(1) auxiliary space.
+
+
+There are n people attending a party, numbered from 0 to n - 1.
+
+There may be one celebrity among them.
+
+A person is considered a celebrity if:
+- Every other person knows them.
+- They do not know any other person.
+Your task is to identify the celebrity using as few queries as possible.
+
+You are given an integer n and access to a predefined API:
+bool knows(int a, int b);
+
+
+This function returns:
+- true if person a knows person b.
+- false otherwise.
+Implement findCelebrity(int n) and return the celebrity's index, or -1 if no celebrity exists.
+
+There can be at most one celebrity.
