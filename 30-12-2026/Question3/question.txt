@@ -1,0 +1,119 @@
+#include <iostream>
+#include <queue>
+using namespace std;
+
+struct TreeNode {
+    int val;
+    TreeNode* left;
+    TreeNode* right;
+
+    TreeNode(int x) {
+        val = x;
+        left = nullptr;
+        right = nullptr;
+    }
+};
+
+class Solution {
+public:
+    bool isSame(TreeNode* a, TreeNode* b) {
+        if(a == nullptr && b == nullptr)
+            return true;
+
+        if(a == nullptr || b == nullptr)
+            return false;
+
+        if(a->val != b->val)
+            return false;
+
+        return isSame(a->left, b->left) &&
+               isSame(a->right, b->right);
+    }
+
+    // Approach 1: Your BFS solution
+    bool isSubtreeBFS(TreeNode* root, TreeNode* subRoot) {
+        if(subRoot == nullptr)
+            return true;
+
+        if(root == nullptr)
+            return false;
+
+        queue<TreeNode*> q;
+        q.push(root);
+
+        while(!q.empty()) {
+            TreeNode* curr = q.front();
+            q.pop();
+
+            if(curr->val == subRoot->val) {
+                if(isSame(curr, subRoot))
+                    return true;
+            }
+
+            if(curr->left != nullptr)
+                q.push(curr->left);
+
+            if(curr->right != nullptr)
+                q.push(curr->right);
+        }
+
+        return false;
+    }
+
+    // Approach 2: Recursive DFS
+    bool isSubtree(TreeNode* root, TreeNode* subRoot) {
+        if(subRoot == nullptr)
+            return true;
+
+        if(root == nullptr)
+            return false;
+
+        if(isSame(root, subRoot))
+            return true;
+
+        return isSubtree(root->left, subRoot) ||
+               isSubtree(root->right, subRoot);
+    }
+};
+
+void deleteTree(TreeNode* root) {
+    if(root == nullptr)
+        return;
+
+    deleteTree(root->left);
+    deleteTree(root->right);
+
+    delete root;
+}
+
+int main() {
+    // Main tree
+    TreeNode* root = new TreeNode(3);
+
+    root->left = new TreeNode(4);
+    root->right = new TreeNode(5);
+
+    root->left->left = new TreeNode(1);
+    root->left->right = new TreeNode(2);
+
+    // Subtree
+    TreeNode* subRoot = new TreeNode(4);
+
+    subRoot->left = new TreeNode(1);
+    subRoot->right = new TreeNode(2);
+
+    Solution obj;
+
+    cout << boolalpha;
+
+    cout << "BFS: "
+         << obj.isSubtreeBFS(root, subRoot) << endl;
+
+    cout << "DFS: "
+         << obj.isSubtree(root, subRoot) << endl;
+
+    deleteTree(root);
+    deleteTree(subRoot);
+
+    return 0;
+}
